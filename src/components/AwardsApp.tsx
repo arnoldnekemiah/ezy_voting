@@ -95,7 +95,7 @@ export function AwardsApp() {
           <Ballot key={user.uid} user={user} me={me} onSaved={loadStatus} />
         ) : (
           <p role="alert" className="rounded-2xl bg-cranberry-50 p-4 text-cranberry-700">
-            This account isn&apos;t on the Christmas Awards list. Please log out and pick your name.
+            This account isn&apos;t on the End of Year Awards list. Please log out and pick your name.
           </p>
         )}
 
@@ -118,7 +118,7 @@ export function AwardsApp() {
           EzyAgric · 2026
         </p>
         <h1 className="mt-3 font-display text-5xl font-bold text-gold-400 drop-shadow-sm sm:text-6xl">
-          Christmas Awards
+          End of Year Awards
         </h1>
         <p className="mt-2 text-lg text-pine-100">Vote for the colleagues who made this year special.</p>
         <ul aria-label="The awards" className="mt-4 flex flex-wrap justify-center gap-2">

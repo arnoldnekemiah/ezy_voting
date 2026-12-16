@@ -30,7 +30,7 @@ export async function requireParticipant(request: Request): Promise<Participant>
 
   const id = idFromEmail(email);
   const participant = id ? getParticipant(id) : undefined;
-  if (!participant) throw new HttpError(403, "This account is not on the Christmas Awards list.");
+  if (!participant) throw new HttpError(403, "This account is not on the End of Year Awards list.");
   return participant;
 }
 

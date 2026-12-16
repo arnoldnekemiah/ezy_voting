@@ -8,7 +8,7 @@ const full = (a: string, b: string, c: string, reasons: Partial<Record<string, s
 });
 
 describe("AWARDS", () => {
-  it("has the three Christmas awards", () => {
+  it("has the three end of year awards", () => {
     expect(AWARDS.map((a) => a.name)).toEqual([
       "The Game Changer Award",
       "The People's Champion Award",

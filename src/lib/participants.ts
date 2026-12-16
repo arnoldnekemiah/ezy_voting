@@ -4,7 +4,7 @@ export type Participant = {
 };
 
 /**
- * Everyone who votes in (and can win) the EzyAgric Christmas Awards.
+ * Everyone who votes in (and can win) the EzyAgric End of Year Awards.
  * Same list and ids as the Secret Santa app: the id doubles as the login "username",
  * so people log in here with their Secret Santa password.
  */

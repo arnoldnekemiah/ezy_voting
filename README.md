@@ -1,4 +1,4 @@
-# EzyAgric Christmas Awards 2026
+# EzyAgric End of Year Awards 2026
 
 Everyone votes for one colleague in each of three awards:
 

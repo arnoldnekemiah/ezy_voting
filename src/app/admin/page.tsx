@@ -3,7 +3,7 @@ import Link from "next/link";
 import { AdminPanel } from "@/components/AdminPanel";
 
 export const metadata: Metadata = {
-  title: "Organizer · EzyAgric Christmas Awards",
+  title: "Organizer · EzyAgric End of Year Awards",
   robots: { index: false, follow: false },
 };
 

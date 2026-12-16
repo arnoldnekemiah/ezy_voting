@@ -9,7 +9,7 @@ export type Award = {
   icon: AwardIcon;
 };
 
-/** The EzyAgric Christmas Awards 2026. Everyone votes for one colleague per award. */
+/** The EzyAgric End of Year Awards 2026. Everyone votes for one colleague per award. */
 export const AWARDS: readonly Award[] = [
   {
     id: "game-changer",

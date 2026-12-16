@@ -147,7 +147,7 @@ export function RevealShow() {
     <main className="mx-auto flex min-h-dvh w-full max-w-6xl flex-1 flex-col px-4 py-6 sm:px-8 sm:py-10">
       <header className="flex items-center justify-between gap-3 text-pine-100">
         <p className="font-display text-lg font-semibold tracking-wide sm:text-2xl">
-          EzyAgric Christmas Awards <span className="text-gold-400">2026</span>
+          EzyAgric End of Year Awards <span className="text-gold-400">2026</span>
         </p>
         <nav aria-label="Progress" className="flex items-center gap-2">
           {results.awards.map((a, i) => {
