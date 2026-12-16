@@ -73,7 +73,9 @@ The same values as the Secret Santa app (same Firebase project):
 1. In this folder, run `npx vercel link` and pick the `ezyagric-awards` project.
 2. Env vars are set in Vercel → Project → Settings → Environment Variables (Production). For `FIREBASE_PRIVATE_KEY`, paste the value **including** the `-----BEGIN…END-----` lines; either literal `\n` or real newlines work.
 3. `npx vercel --prod`.
-4. Domain: `vote.ikondesoft.com` is added to the project. In Cloudflare, the `vote` CNAME points to Vercel with the proxy **off** (grey cloud).
+4. Domain: `vote.ikondesoft.com` is added to the project. In Cloudflare, the `vote` CNAME points to `cf490d9534c3dd38.vercel-dns-017.com` with the proxy **off** (grey cloud). `npx vercel domains verify vote.ikondesoft.com` shows the record Vercel expects.
+
+`vercel.json` pins the framework to Next.js, because a project created from the CLI otherwise defaults to a static site and the build fails with "Output Directory public is empty".
 
 ## Running the awards (organizer: Juliet)
 
