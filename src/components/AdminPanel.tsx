@@ -12,6 +12,7 @@ import {
   type ParticipantStatus,
   type Results,
 } from "@/lib/api-client";
+import { SINGLE_AWARD } from "@/lib/awards";
 import { clientAuth } from "@/lib/firebase-client";
 import { ADMIN_NAMES, getParticipant, idFromEmail, isAdminId } from "@/lib/participants";
 import { AwardIcon } from "./AwardIcon";
@@ -447,7 +448,9 @@ export function AdminPanel() {
           Reveal at the party
         </h2>
         <p className="text-sm text-ink">
-          A full-screen page for the projector that reveals the winners one award at a time.
+          {SINGLE_AWARD
+            ? "A full-screen page for the projector that reveals the winner."
+            : "A full-screen page for the projector that reveals the winners one award at a time."}
           {open !== false && " Close voting first."}
         </p>
         <Link href="/reveal" className={revealButton}>

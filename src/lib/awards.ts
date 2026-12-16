@@ -9,15 +9,12 @@ export type Award = {
   icon: AwardIcon;
 };
 
-/** The EzyAgric End of Year Awards 2026. Everyone votes for one colleague per award. */
+/**
+ * The EzyAgric End of Year Awards 2026. Everyone votes for one colleague per award.
+ * Only The People's Champion is being voted on this year; the UI words itself in the
+ * singular when there is just one award, and handles several if more are added back.
+ */
 export const AWARDS: readonly Award[] = [
-  {
-    id: "game-changer",
-    name: "The Game Changer Award",
-    description:
-      "For the employee who has delivered exceptional results, shown commitment, taken initiative and made a significant contribution to the company's growth.",
-    icon: "trophy",
-  },
   {
     id: "peoples-champion",
     name: "The People's Champion Award",
@@ -25,14 +22,10 @@ export const AWARDS: readonly Award[] = [
       "For the employee who consistently supports colleagues, works well with different departments and promotes teamwork and a positive work culture.",
     icon: "heart",
   },
-  {
-    id: "ezyagric-star",
-    name: "The EzyAgric Star Award",
-    description:
-      "For the employee who embodies EzyAgric's values, demonstrates a positive attitude, takes ownership and inspires others through their conduct.",
-    icon: "star",
-  },
 ];
+
+/** True when there is only one award, so the UI can talk about "your vote" rather than "your votes". */
+export const SINGLE_AWARD = AWARDS.length === 1;
 
 export const AWARD_IDS: readonly string[] = AWARDS.map((a) => a.id);
 
@@ -52,10 +45,12 @@ export class BallotError extends Error {}
  */
 export function validateBallot(input: unknown, voterId: string): Ballot {
   if (!input || typeof input !== "object" || Array.isArray(input)) {
-    throw new BallotError("Please pick someone for every award.");
+    throw new BallotError(SINGLE_AWARD ? "Please pick a colleague." : "Please pick someone for every award.");
   }
   const raw = input as Record<string, unknown>;
-  if (Object.keys(raw).some((key) => !AWARD_IDS.includes(key))) throw new BallotError("Unknown award.");
+  if (Object.keys(raw).some((key) => !AWARD_IDS.includes(key))) {
+    throw new BallotError("The awards have changed. Please reload the page and vote again.");
+  }
 
   const ballot: Ballot = {};
   for (const award of AWARDS) {

@@ -32,7 +32,7 @@ export function RevealShow() {
   const [user, setUser] = useState<User | null | undefined>(undefined);
   const [results, setResults] = useState<Results | null>(null);
   const [error, setError] = useState<string | null>(null);
-  /** award index × 2 + (0 = award intro, 1 = winner); the last step is the summary */
+  /** award index × 2 + (0 = award intro, 1 = winner); with several awards, the last step is the summary */
   const [step, setStep] = useState(0);
 
   const load = useCallback((u: User) => {
@@ -51,7 +51,9 @@ export function RevealShow() {
   );
 
   const awardCount = results?.awards.length ?? 0;
-  const lastStep = awardCount * 2;
+  /** With one award the winner is the finale; with several, a summary of all winners follows. */
+  const hasSummary = awardCount > 1;
+  const lastStep = hasSummary ? awardCount * 2 : awardCount * 2 - 1;
   const ready = !!results && !results.open;
 
   const go = useCallback(
@@ -139,7 +141,8 @@ export function RevealShow() {
     );
   }
 
-  const summary = step >= lastStep;
+  const summary = hasSummary && step >= lastStep;
+  const atEnd = step >= lastStep;
   const award = summary ? null : results.awards[Math.floor(step / 2)];
   const showWinner = step % 2 === 1;
 
@@ -149,21 +152,23 @@ export function RevealShow() {
         <p className="font-display text-lg font-semibold tracking-wide sm:text-2xl">
           EzyAgric End of Year Awards <span className="text-gold-400">2026</span>
         </p>
-        <nav aria-label="Progress" className="flex items-center gap-2">
-          {results.awards.map((a, i) => {
-            const current = !summary && Math.floor(step / 2) === i;
-            const done = summary || Math.floor(step / 2) > i;
-            return (
-              <span
-                key={a.id}
-                aria-current={current ? "step" : undefined}
-                className={`h-3 rounded-full transition-all duration-300 ${current ? "w-8 bg-gold-400" : done ? "w-3 bg-gold-400/70" : "w-3 bg-white/25"}`}
-              >
-                <span className="sr-only">{a.name}</span>
-              </span>
-            );
-          })}
-        </nav>
+        {hasSummary && (
+          <nav aria-label="Progress" className="flex items-center gap-2">
+            {results.awards.map((a, i) => {
+              const current = !summary && Math.floor(step / 2) === i;
+              const done = summary || Math.floor(step / 2) > i;
+              return (
+                <span
+                  key={a.id}
+                  aria-current={current ? "step" : undefined}
+                  className={`h-3 rounded-full transition-all duration-300 ${current ? "w-8 bg-gold-400" : done ? "w-3 bg-gold-400/70" : "w-3 bg-white/25"}`}
+                >
+                  <span className="sr-only">{a.name}</span>
+                </span>
+              );
+            })}
+          </nav>
+        )}
       </header>
 
       <section aria-live="polite" className="flex flex-1 flex-col items-center justify-center py-8 text-center">
@@ -192,7 +197,7 @@ export function RevealShow() {
               <AwardIcon icon={award.icon} className="h-12 w-12 sm:h-14 sm:w-14" />
             </span>
             <p className="mt-6 text-lg font-bold uppercase tracking-[0.3em] text-pine-100">
-              Award {Math.floor(step / 2) + 1} of {awardCount}
+              {hasSummary ? `Award ${Math.floor(step / 2) + 1} of ${awardCount}` : "This year's award"}
             </p>
             <h1 className="mt-2 font-display text-5xl font-bold text-gold-400 sm:text-7xl">{award.name}</h1>
             <p className="mx-auto mt-5 max-w-3xl text-xl text-pine-100 sm:text-2xl">{award.description}</p>
@@ -248,9 +253,9 @@ export function RevealShow() {
         <button
           type="button"
           onClick={() => go(1)}
-          disabled={summary}
-          aria-hidden={summary || undefined}
-          className={`${bigButton} bg-gold-400 text-ink hover:bg-gold-500 ${summary ? "invisible" : ""}`}
+          disabled={atEnd}
+          aria-hidden={atEnd || undefined}
+          className={`${bigButton} bg-gold-400 text-ink hover:bg-gold-500 ${atEnd ? "invisible" : ""}`}
         >
           {showWinner ? (step + 1 >= lastStep ? "All winners" : "Next award") : "Reveal"} <ArrowRightIcon className="h-5 w-5" />
         </button>

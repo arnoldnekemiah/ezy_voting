@@ -3,7 +3,7 @@
 import type { User } from "firebase/auth";
 import { useEffect, useState } from "react";
 import { fetchMyBallot, saveMyBallot } from "@/lib/api-client";
-import { AWARDS, REASON_MAX, type Ballot as BallotData } from "@/lib/awards";
+import { AWARDS, REASON_MAX, SINGLE_AWARD, type Ballot as BallotData } from "@/lib/awards";
 import { getParticipant, PARTICIPANTS, type Participant } from "@/lib/participants";
 import { AwardIcon } from "./AwardIcon";
 import { CheckIcon, LockIcon, PencilIcon, SpinnerIcon } from "./icons";
@@ -24,6 +24,9 @@ const fromDraft = (draft: Draft): BallotData =>
   );
 
 const alertBox = "rounded-2xl bg-cranberry-50 p-3 font-semibold text-cranberry-700";
+
+/** Singular wording when only one award is being voted on. */
+const say = (one: string, many: string) => (SINGLE_AWARD ? one : many);
 
 /** The awards ballot: one colleague per award, an optional reason, changeable until voting closes. */
 export function Ballot({ user, me, onSaved }: { user: User; me: Participant; onSaved: () => void }) {
@@ -72,7 +75,7 @@ export function Ballot({ user, me, onSaved }: { user: User; me: Participant; onS
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     if (!complete) {
-      setError("Please pick someone for every award.");
+      setError(say("Please pick a colleague.", "Please pick someone for every award."));
       return;
     }
     setBusy(true);
@@ -139,7 +142,10 @@ export function Ballot({ user, me, onSaved }: { user: User; me: Participant; onS
         {justSaved && open && (
           <p role="status" className="mb-5 flex items-start gap-2 rounded-2xl bg-pine-100 p-4 font-semibold text-pine-800">
             <CheckIcon className="mt-0.5 h-5 w-5 shrink-0" />
-            Thank you! Your votes are in. You can change them until voting closes.
+            {say(
+              "Thank you! Your vote is in. You can change it until voting closes.",
+              "Thank you! Your votes are in. You can change them until voting closes.",
+            )}
           </p>
         )}
         {error && (
@@ -151,9 +157,11 @@ export function Ballot({ user, me, onSaved }: { user: User; me: Participant; onS
         {saved ? (
           <>
             <h2 id="my-votes-heading" className="font-display text-2xl font-semibold text-ink">
-              Your votes
+              {say("Your vote", "Your votes")}
             </h2>
-            <p className="mt-1 text-ink-muted">Only you can see these. Nobody is told who you voted for.</p>
+            <p className="mt-1 text-ink-muted">
+              {say("Only you can see this.", "Only you can see these.")} Nobody is told who you voted for.
+            </p>
             <ul className="mt-4 space-y-3">
               {AWARDS.map((award) => {
                 const vote = saved[award.id];
@@ -190,7 +198,7 @@ export function Ballot({ user, me, onSaved }: { user: User; me: Participant; onS
             }}
             className="mt-5 flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-pine-700 bg-white font-display text-lg font-semibold text-pine-700 transition-colors duration-200 hover:bg-pine-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold-500"
           >
-            <PencilIcon className="h-5 w-5" /> Change my votes
+            <PencilIcon className="h-5 w-5" /> {say("Change my vote", "Change my votes")}
           </button>
         )}
       </section>
@@ -199,10 +207,12 @@ export function Ballot({ user, me, onSaved }: { user: User; me: Participant; onS
 
   return (
     <form onSubmit={submit} noValidate className="animate-fade-up">
-      <h2 className="font-display text-2xl font-semibold text-ink">Cast your votes</h2>
+      <h2 className="font-display text-2xl font-semibold text-ink">{say("Cast your vote", "Cast your votes")}</h2>
       <p className="mt-1 text-ink-muted">
-        Pick one colleague for each award. You can&apos;t vote for yourself, but you can pick the same person more than
-        once. Nobody is told who you voted for.
+        {say(
+          "Pick the colleague you think deserves this award most. You can't vote for yourself, and nobody is told who you voted for.",
+          "Pick one colleague for each award. You can't vote for yourself, but you can pick the same person more than once. Nobody is told who you voted for.",
+        )}
       </p>
 
       <div className="mt-6 space-y-6">
@@ -212,16 +222,18 @@ export function Ballot({ user, me, onSaved }: { user: User; me: Participant; onS
           return (
             <fieldset key={award.id} className="rounded-3xl border-2 border-pine-100 bg-white p-3 sm:p-5">
               <legend className="sr-only">
-                Award {index + 1} of {AWARDS.length}: {award.name}
+                {SINGLE_AWARD ? award.name : `Award ${index + 1} of ${AWARDS.length}: ${award.name}`}
               </legend>
               <div className="flex gap-3">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold-100 text-gold-500">
                   <AwardIcon icon={award.icon} className="h-7 w-7" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-xs font-bold uppercase tracking-widest text-cranberry-600">
-                    Award {index + 1} of {AWARDS.length}
-                  </p>
+                  {!SINGLE_AWARD && (
+                    <p className="text-xs font-bold uppercase tracking-widest text-cranberry-600">
+                      Award {index + 1} of {AWARDS.length}
+                    </p>
+                  )}
                   <h3 className="font-display text-xl font-semibold leading-tight text-ink">{award.name}</h3>
                 </div>
               </div>
@@ -283,9 +295,11 @@ export function Ballot({ user, me, onSaved }: { user: User; me: Participant; onS
         })}
       </div>
 
-      <p aria-live="polite" className="mt-5 text-sm font-bold text-ink-muted">
-        {picked} of {AWARDS.length} awards picked
-      </p>
+      {!SINGLE_AWARD && (
+        <p aria-live="polite" className="mt-5 text-sm font-bold text-ink-muted">
+          {picked} of {AWARDS.length} awards picked
+        </p>
+      )}
 
       {error && (
         <p role="alert" className={`mt-3 ${alertBox}`}>
@@ -299,7 +313,7 @@ export function Ballot({ user, me, onSaved }: { user: User; me: Participant; onS
         className="mt-4 flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-cranberry-600 font-display text-lg font-semibold text-white shadow-button transition-colors duration-200 hover:bg-cranberry-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold-500 active:translate-y-0.5 active:shadow-none disabled:cursor-not-allowed disabled:opacity-60"
       >
         {busy && <SpinnerIcon className="h-5 w-5" />}
-        {saved ? "Save my new votes" : "Submit my votes"}
+        {saved ? say("Save my new vote", "Save my new votes") : say("Submit my vote", "Submit my votes")}
       </button>
 
       {saved && (
@@ -313,7 +327,7 @@ export function Ballot({ user, me, onSaved }: { user: User; me: Participant; onS
           }}
           className="mt-2 flex min-h-11 w-full cursor-pointer items-center justify-center rounded-xl font-bold text-pine-700 transition-colors duration-200 hover:bg-pine-50 focus-visible:outline-3 focus-visible:outline-gold-500 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          Keep my saved votes
+          {say("Keep my saved vote", "Keep my saved votes")}
         </button>
       )}
     </form>

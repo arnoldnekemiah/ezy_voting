@@ -1,18 +1,14 @@
 # EzyAgric End of Year Awards 2026
 
-Everyone votes for one colleague in each of three awards:
-
-1. **The Game Changer Award**: delivered exceptional results, showed commitment, took initiative and contributed significantly to the company's growth.
-2. **The People's Champion Award**: consistently supports colleagues, works well across departments and promotes teamwork and a positive culture.
-3. **The EzyAgric Star Award**: embodies EzyAgric's values, has a positive attitude, takes ownership and inspires others.
+Everyone votes for one colleague for **The People's Champion Award**: the employee who consistently supports colleagues, works well with different departments and promotes teamwork and a positive work culture.
 
 Voting rules:
-- You pick one colleague per award, and you must fill in all three.
-- You can't vote for yourself.
-- You can pick the same person for more than one award.
-- Each pick can have an optional reason of up to 280 characters.
-- You can change your votes until the organizer closes voting.
+- Each person picks one colleague. You can't vote for yourself.
+- A vote can have an optional reason of up to 280 characters.
+- You can change your vote until the organizer closes voting.
 - Nobody, not even the organizer, sees who voted for whom.
+
+The awards are listed in `AWARDS` in `src/lib/awards.ts`. The Game Changer and EzyAgric Star awards were dropped for 2026. The app still supports several awards: add them back to `AWARDS` and the wording, the "Award 1 of 3" labels and the reveal's summary screen return on their own.
 
 - **Stack:** Next.js 16 (App Router), Tailwind CSS 4, Firebase Auth, Firestore via `firebase-admin`
 - **Firebase project:** `ezyagric-secret-santa`. This is **shared with the Secret Santa app**, so people log in with their Secret Santa name and password.
@@ -23,7 +19,7 @@ Voting rules:
 | Piece | Where |
 |---|---|
 | People (same 20 as Secret Santa) and the organizer | `src/lib/participants.ts` |
-| Awards, ballot validation, tally (tests in `awards.test.ts`) | `src/lib/awards.ts` |
+| The award, ballot validation, tally (tests in `awards.test.ts`) | `src/lib/awards.ts` |
 | Public name list (who has voted, never for whom) | `src/app/api/participants/route.ts` |
 | My votes: read and save | `src/app/api/ballot/route.ts` |
 | Organizer API: status, open/close, reset login, clear votes | `src/app/api/admin/route.ts` |
@@ -86,6 +82,6 @@ Only **Juliet** can open `/admin` and `/reveal`. She logs in with her Secret San
 3. **Forgot password:** **Reset** on someone's row deletes their login, logs them out (of Secret Santa too, since it's the same login) and lets them set a new password. **Their votes are kept.** Juliet can't reset her own login; Arnold can do that at https://santa.ikondesoft.com/admin.
 4. **Totals** stay hidden until Juliet taps **Show totals**. They flag a tie for first place, and the reveal shows tied people as joint winners.
 5. **Before the reveal,** tap **Close voting**. After that nobody can vote or change their votes; **Reopen voting** undoes it.
-6. **At the party,** on the laptop connected to the projector, log in on `/admin`, then **Open the reveal screen**. For each award it shows the title, then "And the winner is…", then the winner with confetti, the vote count and up to 3 reasons. Use the buttons or the arrow keys, Space or Enter. The last screen shows all the winners.
+6. **At the party,** on the laptop connected to the projector, log in on `/admin`, then **Open the reveal screen**. It shows the award, then "And the winner is…", then the winner with confetti, the vote count and up to 3 reasons. Use the buttons or the arrow keys, Space or Enter.
 
 Heads-up: Santa's **Reset everything** deletes every non-organizer login. Votes here are stored by name, so they survive; people just set a new password.

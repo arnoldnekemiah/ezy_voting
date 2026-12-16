@@ -4,7 +4,7 @@ import { onAuthStateChanged, signOut, type User } from "firebase/auth";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { fetchStatus, type ParticipantStatus } from "@/lib/api-client";
-import { AWARDS } from "@/lib/awards";
+import { AWARDS, SINGLE_AWARD } from "@/lib/awards";
 import { clientAuth } from "@/lib/firebase-client";
 import { getParticipant, idFromEmail, isAdminId, PARTICIPANTS } from "@/lib/participants";
 import { AwardIcon } from "./AwardIcon";
@@ -120,8 +120,12 @@ export function AwardsApp() {
         <h1 className="mt-3 font-display text-5xl font-bold text-gold-400 drop-shadow-sm sm:text-6xl">
           End of Year Awards
         </h1>
-        <p className="mt-2 text-lg text-pine-100">Vote for the colleagues who made this year special.</p>
-        <ul aria-label="The awards" className="mt-4 flex flex-wrap justify-center gap-2">
+        <p className="mt-2 text-lg text-pine-100">
+          {SINGLE_AWARD
+            ? "Vote for the colleague who made this year special for everyone."
+            : "Vote for the colleagues who made this year special."}
+        </p>
+        <ul aria-label={SINGLE_AWARD ? "The award" : "The awards"} className="mt-4 flex flex-wrap justify-center gap-2">
           {AWARDS.map((award) => (
             <li
               key={award.id}
@@ -142,7 +146,7 @@ export function AwardsApp() {
             {votedCount} of {PARTICIPANTS.length} have voted
           </p>
         )}
-        <p>One vote per award. You can&apos;t vote for yourself. Every vote is secret.</p>
+        <p>{SINGLE_AWARD ? "One vote each." : "One vote per award."} You can&apos;t vote for yourself. Every vote is secret.</p>
       </footer>
     </main>
   );

@@ -15,7 +15,7 @@ const nunito = Nunito({
 
 export const metadata: Metadata = {
   title: "EzyAgric End of Year Awards 2026",
-  description: "Vote for the colleagues who made 2026 special: The Game Changer, The People's Champion and The EzyAgric Star.",
+  description: "Vote for The People's Champion: the colleague who made 2026 special for everyone.",
 };
 
 export const viewport: Viewport = {
