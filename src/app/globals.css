@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pine-950: #052219;
+  --color-pine-900: #0b3d2e;
+  --color-pine-800: #11513c;
+  --color-pine-700: #166534;
+  --color-pine-600: #15803d;
+  --color-pine-500: #16a34a;
+  --color-pine-100: #dcfce7;
+  --color-pine-50: #f0fdf4;
+
+  --color-cranberry-700: #a51d2d;
+  --color-cranberry-600: #c62839;
+  --color-cranberry-500: #dc3545;
+  --color-cranberry-50: #fef2f2;
+
+  --color-gold-500: #f5b301;
+  --color-gold-400: #fcc93a;
+  --color-gold-100: #fff4cf;
+
+  --color-cream: #fffdf7;
+  --color-ink: #1c2421;
+  --color-ink-muted: #4b5a54;
+
+  --font-display: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
+
+  --shadow-clay: 0 18px 40px -12px rgb(2 20 14 / 0.55), inset 0 -4px 0 rgb(0 0 0 / 0.06);
+  --shadow-button: 0 4px 0 rgb(0 0 0 / 0.18);
+
+  --animate-snow: snow linear infinite;
+  --animate-confetti: confetti 2.6s cubic-bezier(0.2, 0.6, 0.4, 1) forwards;
+  --animate-pop: pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-fade-up: fade-up 300ms ease-out both;
+
+  @keyframes snow {
+    from {
+      transform: translate3d(0, -10vh, 0);
+    }
+    to {
+      transform: translate3d(var(--drift, 20px), 110vh, 0);
+    }
+  }
+  @keyframes confetti {
+    0% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translate3d(var(--dx, 0px), var(--dy, 320px), 0) rotate(var(--rot, 540deg));
+      opacity: 0;
+    }
+  }
+  @keyframes pop {
+    0% {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  @keyframes fade-up {
+    from {
+      transform: translateY(8px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
+
+html {
+  background: var(--color-pine-950);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgb(22 101 52 / 0.55), transparent 70%),
+    linear-gradient(180deg, var(--color-pine-900), var(--color-pine-950));
+  background-attachment: fixed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .snowflake {
+    display: none;
+  }
+}

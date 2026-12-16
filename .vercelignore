@@ -1,0 +1,8 @@
+# Never upload secrets with `npx vercel` — set env vars in the Vercel dashboard instead.
+.env*
+!.env.local.example
+*firebase-adminsdk*.json
+service-account*.json
+firebase-debug.log
+node_modules
+.next
